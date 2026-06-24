@@ -26,18 +26,38 @@ const frontendUrls = (process.env.FRONTEND_URL || 'http://localhost:5173')
   .map((url) => url.trim())
   .filter(Boolean);
 const allowedOrigins = [...new Set([...frontendUrls, 'http://127.0.0.1:5173'])];
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true;
+  if (allowedOrigins.includes(origin)) return true;
 
-app.use(cors({
-  origin: allowedOrigins,
+  try {
+    const { hostname } = new URL(origin);
+    return hostname === 'localhost'
+      || hostname === '127.0.0.1'
+      || hostname.endsWith('.vercel.app');
+  } catch {
+    return false;
+  }
+};
+
+const corsOptions = {
+  origin(origin, callback) {
+    callback(null, isAllowedOrigin(origin));
+  },
   credentials: true
-}));
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(express.json());
 
 // Set up Socket.IO
 const io = new Server(httpServer, {
   cors: {
-    origin: allowedOrigins,
+    origin(origin, callback) {
+      callback(null, isAllowedOrigin(origin));
+    },
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true
   }
@@ -53,6 +73,10 @@ io.on('connection', (socket) => {
   socket.on('disconnect', () => {
     console.log(`Client disconnected: ${socket.id}`);
   });
+});
+
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', service: 'MediQueue API' });
 });
 
 // API Routes
