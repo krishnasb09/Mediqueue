@@ -21,9 +21,14 @@ const app = express();
 const httpServer = createServer(app);
 
 // Configure CORS
-const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+const frontendUrls = (process.env.FRONTEND_URL || 'http://localhost:5173')
+  .split(',')
+  .map((url) => url.trim())
+  .filter(Boolean);
+const allowedOrigins = [...new Set([...frontendUrls, 'http://127.0.0.1:5173'])];
+
 app.use(cors({
-  origin: [frontendUrl, 'http://127.0.0.1:5173'],
+  origin: allowedOrigins,
   credentials: true
 }));
 
@@ -32,7 +37,7 @@ app.use(express.json());
 // Set up Socket.IO
 const io = new Server(httpServer, {
   cors: {
-    origin: [frontendUrl, 'http://127.0.0.1:5173'],
+    origin: allowedOrigins,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true
   }
