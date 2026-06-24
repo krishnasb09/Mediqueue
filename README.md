@@ -1,158 +1,159 @@
-# MediQueue (Smart Clinic Queue Management System)
+# MediQueue
 
-A real-time clinic queue management system designed for neighborhood clinics to replace paper-based token slips and manual queue shouting. The application consists of a receptionist dashboard for managing tokens and registering patients, and a mobile-friendly patient portal that updates live via Socket.IO.
+Smart Clinic Queue Management System
 
----
+MediQueue is a real-time clinic queue management web app built for small and neighborhood clinics. It replaces paper token slips and repeated manual announcements with a digital queue system where receptionists manage patient flow and patients track their turn live from their phone.
 
-## 🚀 Key Features
+## Live Deployment
 
-*   **⚡ 10-Second Patient Registration:** Receptionist can add a patient and generate a token in seconds.
-*   **🔄 Live Real-time Sync:** Patient views update instantly via WebSockets when token changes occur.
-*   **📊 Dynamic Wait Times:** Estimated wait times computed dynamically from the count of active patients ahead and the average consultation duration.
-*   **🛠️ Hackathon Demo Mode:** Reset and seed the database with exactly 3 waiting patients in one click for quick, repeatable demonstrations.
+- Frontend: https://mediqueue-one-liard.vercel.app
+- Backend API: https://mediqueue-zccs.onrender.com
+- Queue status endpoint: https://mediqueue-zccs.onrender.com/api/queue/status
 
----
+## Problem Statement
 
-## 🛠️ Technology Stack
+Small clinics often manage patient queues using paper tokens, manual calling, and repeated receptionist updates. This creates confusion for patients, interrupts clinic staff, and gives no clear estimate of waiting time.
 
-*   **Frontend:** React.js, Vite, Vanilla CSS, Lucide Icons, Socket.IO Client
-*   **Backend:** Node.js, Express.js, Socket.IO, Dotenv, Cors
-*   **Database:** MongoDB, Mongoose
+MediQueue solves this by giving clinics a simple real-time queue dashboard and giving patients a mobile-friendly tracker for live token status, patients ahead, and estimated wait time.
 
----
+## Key Outcomes
 
-## ⚙️ Project Structure
+- 6 to 2 taps to complete the main queue action flow
+- Around 10 seconds to register a patient and generate a token
+- Live queue sync between receptionist and patient views
+- 14 core feature checks completed across registration, calling, completion, demo reset, and patient tracking
 
-```
+## Core Features
+
+- Receptionist dashboard for patient registration and queue control
+- Automatic token generation for each patient
+- One-click call-next and mark-completed actions
+- Patient-facing queue tracker with token status
+- Estimated wait time based on patients ahead and average consultation time
+- Real-time updates using Socket.IO
+- Demo reset and seed flow for quick presentations
+- Optional voice announcements for token calls
+- Mobile-friendly patient view
+
+## User Flows
+
+### Receptionist Flow
+
+1. Open the receptionist dashboard.
+2. Register a patient with name, phone, age, gender, and assigned doctor.
+3. Generate a token instantly.
+4. Call the next patient when the doctor is ready.
+5. Mark the current consultation as completed.
+6. Continue managing the live queue.
+
+### Patient Flow
+
+1. Open the patient tracker.
+2. Enter or select a token number.
+3. View the current serving token.
+4. Check patients ahead and estimated wait time.
+5. Receive live updates when the queue changes.
+
+## What Makes It Different
+
+MediQueue is designed for small clinics instead of large hospital systems. It keeps the workflow simple and fast: register patient, generate token, call next, and update every patient device instantly.
+
+Unlike a basic token display, MediQueue includes estimated wait time, patients ahead, current doctor details, real-time Socket.IO sync, demo reset mode, and optional voice announcements.
+
+## Tech Stack
+
+- Frontend: React, Vite, CSS, Lucide Icons
+- Backend: Node.js, Express.js
+- Database: MongoDB, Mongoose
+- Real-time communication: Socket.IO
+- Deployment: Vercel frontend, Render backend
+
+## Project Structure
+
+```text
 mediqueue/
-├── backend/            # Express, Node & Socket.IO server
-│   ├── models/         # MongoDB Schemas (Patient, QueueSettings)
-│   ├── routes/         # API Route Handlers (patients, queue controls)
-│   └── server.js       # Main server entrypoint
-├── frontend/           # React SPA powered by Vite
+├── backend/
+│   ├── models/
+│   │   ├── Patient.js
+│   │   └── QueueSettings.js
+│   ├── routes/
+│   │   ├── patientRoutes.js
+│   │   └── queueRoutes.js
+│   ├── package.json
+│   └── server.js
+├── frontend/
+│   ├── public/
 │   ├── src/
-│   │   ├── pages/      # Receptionist Dashboard and Patient View
-│   │   ├── socket.js   # Socket.IO connection configurations
-│   │   ├── index.css   # Custom CSS theme variables and layout rules
-│   │   └── App.jsx     # State router and welcome homepage
-│   └── index.html      # Fonts loading and HTML shell
+│   │   ├── pages/
+│   │   │   ├── PatientQueueView.jsx
+│   │   │   └── ReceptionistDashboard.jsx
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── socket.js
+│   ├── package.json
+│   └── vite.config.js
+└── README.md
 ```
 
----
+## Deployment Configuration
 
-## 💻 Installation & Setup
+### Vercel Frontend Environment Variable
 
-Follow these steps to run the project locally.
-
-### Prerequisites
-*   Node.js (v16.0.0 or higher)
-*   MongoDB running locally on `mongodb://localhost:27017` (or a remote MongoDB connection string)
-
-### Step 1: Clone or Open the Directory
-Navigate to the project root directory:
-```bash
-cd mediqueue
+```env
+VITE_BACKEND_URL=https://mediqueue-zccs.onrender.com
 ```
 
-### Step 2: Configure the Backend
-1. Go to the backend folder:
-   ```bash
-   cd backend
-   ```
-2. Install backend dependencies:
-   ```bash
-   npm install
-   ```
-3. Create a `.env` file in the `backend` folder:
-   ```env
-   PORT=5000
-   MONGODB_URI=mongodb://127.0.0.1:27017/mediqueue
-   FRONTEND_URL=http://localhost:5173
-   ```
+### Render Backend Environment Variables
 
-### Step 3: Configure the Frontend
-1. Open a new terminal tab and navigate to the frontend folder:
-   ```bash
-   cd frontend
-   ```
-2. Install frontend dependencies:
-   ```bash
-   npm install
-   ```
-
----
-
-## 🏃 Running the Application
-
-### 1. Start the Backend Server
-In the `backend` directory, run:
-```bash
-npm run dev
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+FRONTEND_URL=https://mediqueue-one-liard.vercel.app
+NODE_ENV=production
 ```
-The server will start on port `5000`, connect to MongoDB, and listen for incoming HTTP and WebSocket connections.
 
-### 2. Start the Frontend Development Server
-In the `frontend` directory, run:
-```bash
-npm run dev
+### Render Backend Settings
+
+```text
+Root Directory: backend
+Build Command: npm install
+Start Command: npm start
 ```
-Vite will host the frontend at `http://localhost:5173`. Open this URL in your web browser.
 
----
+## API Overview
 
-## 🧪 Quick Demo Flow Guide
+```text
+GET    /api/queue/status
+POST   /api/queue/call-next
+POST   /api/queue/complete-current
+PUT    /api/queue/settings
+GET    /api/patients
+POST   /api/patients/add
+POST   /api/demo/reset-seed
+```
 
-1.  **Launch the App:** Open `http://localhost:5173` in your browser. You will see a landing page.
-2.  **Reset & Seed Demo:** Click **Launch Receptionist Portal**. Once open, click the **Reset & Seed Demo Data** button in the header.
-    *   This clears the database and populates 3 waiting patients:
-        *   Token 1: Arjun Mehta
-        *   Token 2: Priya Sharma
-        *   Token 3: Devendra Joshi
-3.  **Open Patient View:** In a separate window or a phone browser, navigate to the patient portal at `http://localhost:5173/?view=patient&token=3`.
-    *   The patient tracker will display:
-        *   Your Token: **#3** (Devendra Joshi)
-        *   Current Token Being Served: **None**
-        *   Patients Ahead: **2** (Token 1 & 2 are waiting ahead)
-        *   Est. Waiting Time: **20 mins** (2 patients ahead × 10 mins avg consultation)
-4.  **Test Live Calling:** 
-    *   Arrange the Receptionist Dashboard and Patient View side-by-side.
-    *   On the Receptionist Dashboard, click **Call Next Token**.
-    *   *Observe:* The patient view instantly updates without a page refresh to show:
-        *   Current Token Being Served: **#1**
-        *   Patients Ahead: **1**
-        *   Est. Waiting Time: **10 mins**
-    *   Click **Call Next Token** again.
-    *   *Observe:* Patient view updates to:
-        *   Current Token Being Served: **#2**
-        *   Patients Ahead: **0**
-        *   Est. Waiting Time: **0 mins** (You are next in line!)
-    *   Click **Call Next Token** a third time.
-    *   *Observe:* The patient tracker updates to a celebration screen saying: **"It's Your Turn! Please proceed to the doctor's room."**
+## Demo Flow
 
----
+1. Open the deployed frontend.
+2. Go to the receptionist dashboard.
+3. Click reset and seed demo data.
+4. Open the patient tracker in another tab or phone browser.
+5. Select or enter a patient token.
+6. Use the receptionist dashboard to call the next token.
+7. Watch the patient view update instantly without refreshing.
 
-## ☁️ Deployment Instructions
+## Results And Outcome
 
-### Option A: Combined Single Deployment (Render / Railway)
-The backend is already configured to serve the production-compiled frontend static files in production mode (`NODE_ENV=production`).
+MediQueue delivers a working real-time clinic queue system with separate receptionist and patient views. Receptionists can register patients quickly, call the next token, mark consultations complete, and reset demo data for presentation. Patients can track their token, current serving token, patients ahead, and estimated wait time from a mobile-friendly interface.
 
-1.  Build the React frontend:
-    ```bash
-    cd frontend
-    npm run build
-    ```
-    This generates a optimized bundle in `frontend/dist/`.
-2.  Commit everything to a GitHub repository.
-3.  Deploy the root or backend folder to Render/Railway.
-4.  Set the following environment variables on the hosting platform:
-    *   `NODE_ENV=production`
-    *   `MONGODB_URI` = *Your MongoDB Atlas connection URI*
-    *   `PORT` = *Automatically configured by host*
-5.  Launch the deployed URL! The server will host both the API, Sockets, and Frontend.
+## Future Improvements
 
-### Option B: Split Deployments (Vercel Frontend + Render Backend)
-If hosting the React App separately on Vercel:
-1.  Deploy the backend to Render.
-2.  Deploy the frontend to Vercel.
-3.  Set Vercel environment variable `VITE_BACKEND_URL` to your Render backend API URL.
-4.  Set backend environment variable `FRONTEND_URL` to your Vercel deployment URL to allow CORS.
+- Add receptionist authentication
+- Support multiple doctors with separate queues
+- Add SMS or WhatsApp reminders
+- Add queue history and analytics
+- Improve deployment checks and health monitoring
+- Test with real clinic staff and refine the workflow from feedback
+
+## Final Summary
+
+MediQueue turns a manual clinic queue into a simple real-time digital system. It reduces receptionist workload, gives patients better visibility, and makes small clinic operations smoother without requiring complex hospital software.
